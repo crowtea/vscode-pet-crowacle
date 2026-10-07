@@ -1,26 +1,151 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
+// Import the Visual Studio Code Extension API.
 import * as vscode from 'vscode';
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
-export function activate(context: vscode.ExtensionContext) {
+/**
+ * Provides the content displayed inside Crowacle's sidebar view.
+ */
+class CrowacleViewProvider implements vscode.WebviewViewProvider {
+	// Must match the view ID declared in package.json.
+	public static readonly viewType = 'crowacle.companion';
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "vscode-crowacle" is now active!');
+	public constructor(
+		private readonly extensionUri: vscode.Uri
+	) {}
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('vscode-crowacle.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello World from Crowacle!');
-	});
+	/**
+	 * VS Code calls this method when the Crow Zero view is opened.
+	 */
+	public resolveWebviewView(
+		webviewView: vscode.WebviewView
+	): void {
+		const webview = webviewView.webview;
 
-	context.subscriptions.push(disposable);
+		// Permit the webview to load files only from our media folder.
+		webview.options = {
+			enableScripts: false,
+			localResourceRoots: [
+				vscode.Uri.joinPath(this.extensionUri, 'media')
+			]
+		};
+
+		// Convert the local PNG path into a URI the webview may use.
+		const crowImageUri = webview.asWebviewUri(
+			vscode.Uri.joinPath(
+				this.extensionUri,
+				'media',
+				'crow-zero.png'
+			)
+		);
+
+		webview.html = this.getHtml(webview, crowImageUri);
+	}
+
+	/**
+	 * Builds the HTML displayed inside the sidebar.
+	 */
+	private getHtml(
+		webview: vscode.Webview,
+		crowImageUri: vscode.Uri
+	): string {
+		return /* html */ `
+			<!DOCTYPE html>
+			<html lang="en">
+			<head>
+				<meta charset="UTF-8">
+
+				<meta
+					http-equiv="Content-Security-Policy"
+					content="
+						default-src 'none';
+						img-src ${webview.cspSource};
+						style-src 'unsafe-inline';
+					"
+				>
+
+				<meta
+					name="viewport"
+					content="width=device-width, initial-scale=1.0"
+				>
+
+				<title>Crow Zero</title>
+
+				<style>
+					body {
+						box-sizing: border-box;
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+						margin: 0;
+						padding: 18px;
+						color: var(--vscode-foreground);
+						background: var(--vscode-sideBar-background);
+						font-family: var(--vscode-font-family);
+						text-align: center;
+					}
+
+					.crow {
+						display: block;
+						width: min(100%, 320px);
+						height: auto;
+						margin-top: 12px;
+					}
+
+					.dialogue {
+						margin-top: 18px;
+						padding: 10px 14px;
+						border: 1px solid var(--vscode-widget-border);
+						border-radius: 12px;
+						background: var(--vscode-editor-background);
+						line-height: 1.4;
+					}
+				</style>
+			</head>
+
+			<body>
+				<img
+					class="crow"
+					src="${crowImageUri}"
+					alt="Crow Zero, the Crowacle coding companion"
+				>
+
+				<p class="dialogue">
+					What are we building?
+				</p>
+			</body>
+			</html>
+		`;
+	}
 }
 
-// This method is called when your extension is deactivated
-export function deactivate() {}
+/**
+ * Called by VS Code when the extension is activated.
+ */
+export function activate(context: vscode.ExtensionContext): void {
+	console.log('Crowacle is now active.');
+
+	const crowacleProvider = new CrowacleViewProvider(
+		context.extensionUri
+	);
+
+	const helloWorldCommand = vscode.commands.registerCommand(
+		'vscode-crowacle.helloWorld',
+		() => {
+			vscode.window.showInformationMessage(
+				'Hello World from Crowacle!'
+			);
+		}
+	);
+
+	context.subscriptions.push(
+		vscode.window.registerWebviewViewProvider(
+			CrowacleViewProvider.viewType,
+			crowacleProvider
+		),
+		helloWorldCommand
+	);
+}
+
+/**
+ * Called when the extension is deactivated.
+ */
+export function deactivate(): void {}

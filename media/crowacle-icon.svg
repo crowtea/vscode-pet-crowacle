@@ -1,0 +1,56 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+>
+  <defs>
+    <!-- Die Maske stanzt das Auge transparent aus. -->
+    <mask id="crow-mask">
+      <rect width="24" height="24" fill="black" />
+
+      <!-- Körper -->
+      <ellipse
+        cx="10.5"
+        cy="14"
+        rx="5"
+        ry="6.5"
+        transform="rotate(-18 10.5 14)"
+        fill="white"
+      />
+
+      <!-- Kopf -->
+      <circle cx="15.5" cy="7.5" r="4" fill="white" />
+
+      <!-- Spitzer Krähenschnabel -->
+      <path d="M18.5 6.3 L23 7.8 L18.4 9.2 Z" fill="white" />
+
+      <!-- Zwei deutlich erkennbare Schwanzfedern -->
+      <path d="M7.5 16.5 L1.5 21.5 L9.3 18.7 Z" fill="white" />
+      <path d="M8.7 17.5 L4.5 23 L10.4 19 Z" fill="white" />
+
+      <!-- Transparent ausgestanztes Auge -->
+      <circle cx="16.4" cy="6.8" r="0.7" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- Einfarbige Silhouette -->
+  <rect
+    width="24"
+    height="24"
+    fill="#C5C5C5"
+    mask="url(#crow-mask)"
+  />
+
+  <!-- Beine und Sitzstange -->
+  <g
+    fill="none"
+    stroke="#C5C5C5"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  >
+    <path d="M9 18.5 L9 20.5" />
+    <path d="M13 18.5 L13 20.5" />
+    <path d="M5 21 H17" />
+  </g>
+</svg>

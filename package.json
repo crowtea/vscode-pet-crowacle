@@ -11,14 +11,32 @@
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
-  "contributes": {
-    "commands": [
+"contributes": {
+  "commands": [
+    {
+      "command": "vscode-crowacle.helloWorld",
+      "title": "Hello World"
+    }
+  ],
+  "viewsContainers": {
+    "activitybar": [
       {
-        "command": "vscode-crowacle.helloWorld",
-        "title": "Hello World"
+        "id": "crowacle",
+        "title": "Crowacle",
+        "icon": "media/crowacle-icon.svg"
       }
     ]
   },
+  "views": {
+    "crowacle": [
+      {
+        "id": "crowacle.companion",
+        "name": "Crow Zero",
+        "type": "webview"
+      }
+    ]
+  }
+},
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
