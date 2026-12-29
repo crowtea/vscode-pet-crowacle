@@ -107,8 +107,7 @@ vscode-pet-crowacle/
 ├── package.json
 ├── package-lock.json
 ├── README.md
-├── tsconfig.json
-└── vsc-extension-quickstart.md
+└── tsconfig.json
 ```
 
 ## Platform Compatibility
