@@ -1,71 +1,132 @@
-# vscode-crowacle README
+# Crowacle
 
-This is the README for your extension "vscode-crowacle". After writing up a brief description, we recommend including the following sections.
+A virtual crow companion that lives inside Visual Studio Code.
+
+Crowacle is a lightweight VS Code extension built with TypeScript, bringing a small feathered companion into your workspace.
+
+## Preview
+
+![Crowacle running inside Visual Studio Code](docs/images/crowacle-preview.png)
+
+*Meet Crow Zero, your feathered coding companion.*
+
+## Project Status
+
+**Early development — v0.0.1**
+
+Crowacle is currently under active development and has not yet been published to the Visual Studio Marketplace.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- Dedicated Activity Bar icon
+- Integrated sidebar companion
+- Custom Webview interface
+- Illustrated crow companion — Crow Zero
+- Dialogue bubble
+- Cross-platform development support for Windows and macOS
 
-For example if there is an image subfolder under your extension project workspace:
+## Technology Stack
 
-\!\[feature X\]\(images/feature-x.png\)
+| Technology            | Purpose                 |
+| --------------------- | ----------------------- |
+| TypeScript            | Extension development   |
+| Node.js               | Development environment |
+| VS Code Extension API | Editor integration      |
+| HTML and CSS          | Webview interface       |
+| npm                   | Dependency management   |
+| ESLint                | Static code analysis    |
+| Mocha                 | Automated testing       |
+| Git                   | Version control         |
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## Development Setup
 
-## Requirements
+### Prerequisites
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Visual Studio Code 1.136.0 or later
+- Node.js 24 LTS
+- npm
+- Git
 
-## Extension Settings
+### Installation
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+Clone the repository:
 
-For example:
+```bash
+git clone https://github.com/crowtea/vscode-pet-crowacle.git
+cd vscode-pet-crowacle
+```
 
-This extension contributes the following settings:
+Install project dependencies:
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+```bash
+npm ci
+```
 
-## Known Issues
+Compile the extension:
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+```bash
+npm run compile
+```
 
-## Release Notes
+Open the project in Visual Studio Code:
 
-Users appreciate release notes as you update your extension.
+```bash
+code .
+```
 
-### 1.0.0
+Press `F5` to launch the Extension Development Host and select the Crowacle icon in the Activity Bar.
 
-Initial release of ...
+## Development Commands
 
-### 1.0.1
+| Command           | Description                             |
+| ----------------- | --------------------------------------- |
+| `npm ci`          | Install dependencies from the lockfile  |
+| `npm run compile` | Compile TypeScript                      |
+| `npm run watch`   | Recompile automatically on file changes |
+| `npm run lint`    | Perform static code analysis            |
+| `npm test`        | Execute automated tests                 |
+| `npm audit`       | Audit project dependencies              |
 
-Fixed issue #.
+## Project Structure
 
-### 1.1.0
+```text
+vscode-pet-crowacle/
+├── .vscode/             # Development configuration
+├── docs/
+│   └── images/          # Documentation assets
+│       └── crowacle-preview.png
+├── media/               # Visual assets
+├── src/
+│   ├── test/            # Automated tests
+│   └── extension.ts     # Extension entry point
+├── .gitignore
+├── .vscodeignore
+├── .vscode-test.mjs
+├── CHANGELOG.md
+├── eslint.config.mjs
+├── package.json
+├── package-lock.json
+├── README.md
+├── tsconfig.json
+└── vsc-extension-quickstart.md
+```
 
-Added features X, Y, and Z.
+## Platform Compatibility
 
----
+The development toolchain has been validated on the following platforms:
 
-## Following extension guidelines
+| Platform   | Architecture |
+| ---------- | ------------ |
+| Windows 11 | x64          |
+| macOS      | ARM64        |
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+## Known Limitations
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+- Limited automated test coverage.
+- Outstanding security advisories affecting transitive development dependencies.
+- Not yet available through the Visual Studio Marketplace.
 
-## Working with Markdown
+## Author
 
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
+Developed by Nina Köntges ([crowtea](https://github.com/crowtea)).
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
