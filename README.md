@@ -91,21 +91,29 @@ Press `F5` to launch the Extension Development Host and select the Crowacle icon
 
 ```text
 vscode-pet-crowacle/
-├── .vscode/             # Development configuration
+├── .vscode/
+│   ├── extensions.json
+│   ├── launch.json
+│   ├── settings.json
+│   └── tasks.json
 ├── docs/
-│   └── images/          # Documentation assets
+│   └── images/
 │       └── crowacle-preview.png
-├── media/               # Visual assets
+├── media/
+│   ├── crow-zero.png
+│   └── crowacle-icon.svg
 ├── src/
-│   ├── test/            # Automated tests
-│   └── extension.ts     # Extension entry point
+│   ├── test/
+│   │   └── extension.test.ts
+│   └── extension.ts
 ├── .gitignore
-├── .vscodeignore
 ├── .vscode-test.mjs
+├── .vscodeignore
 ├── CHANGELOG.md
 ├── eslint.config.mjs
-├── package.json
+├── LICENSE
 ├── package-lock.json
+├── package.json
 ├── README.md
 └── tsconfig.json
 ```
@@ -124,6 +132,22 @@ The development toolchain has been validated on the following platforms:
 - Limited automated test coverage.
 - Outstanding security advisories affecting transitive development dependencies.
 - Not yet available through the Visual Studio Marketplace.
+
+## Artwork
+
+The Crow Zero illustration and Crowacle icon were generated
+using OpenAI's ChatGPT for this project.
+
+## License
+
+Crowacle is licensed under the GNU General Public License
+v3.0 only (GPL-3.0-only).
+
+You are free to use, study, modify and redistribute the
+software under the terms of this license. Distributed
+modified versions must remain licensed under GPL-3.0.
+
+See the [LICENSE](LICENSE) file for the full license text.
 
 ## Author
 
