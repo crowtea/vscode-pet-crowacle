@@ -1,11 +1,29 @@
+# Development configuration
 .vscode/**
 .vscode-test/**
+.vscode-test.mjs
+
+# Source code and automated tests
 src/**
-.gitignore
-.yarnrc
-vsc-extension-quickstart.md
+out/test/**
+**/*.ts
+**/*.map
+
+# Documentation assets
+docs/**
+
+# Build and lint configuration
 **/tsconfig.json
 **/eslint.config.mjs
-**/*.map
-**/*.ts
-**/.vscode-test.*
+
+# Version control
+.gitignore
+
+# Operating system metadata
+**/.DS_Store
+**/Thumbs.db
+**/Desktop.ini
+
+# Local environment configuration
+**/.env
+**/.env.*

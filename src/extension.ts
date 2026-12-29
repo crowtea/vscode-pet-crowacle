@@ -127,21 +127,12 @@ export function activate(context: vscode.ExtensionContext): void {
 		context.extensionUri
 	);
 
-	const helloWorldCommand = vscode.commands.registerCommand(
-		'vscode-crowacle.helloWorld',
-		() => {
-			vscode.window.showInformationMessage(
-				'Hello World from Crowacle!'
-			);
-		}
-	);
-
+	// Register the sidebar provider and manage its lifecycle.
 	context.subscriptions.push(
 		vscode.window.registerWebviewViewProvider(
 			CrowacleViewProvider.viewType,
 			crowacleProvider
-		),
-		helloWorldCommand
+		)
 	);
 }
 

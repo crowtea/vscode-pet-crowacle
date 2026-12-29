@@ -1,8 +1,27 @@
 {
   "name": "vscode-crowacle",
   "displayName": "Crowacle",
-  "description": "A tiny crow companion that lives in VS Code.",
+  "description": "A virtual crow companion that lives inside Visual Studio Code.",
   "version": "0.0.1",
+  "license": "GPL-3.0-only",
+  "author": {
+    "name": "Nina Köntges",
+    "url": "https://github.com/crowtea"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crowtea/vscode-pet-crowacle.git"
+  },
+  "homepage": "https://github.com/crowtea/vscode-pet-crowacle#readme",
+  "bugs": {
+    "url": "https://github.com/crowtea/vscode-pet-crowacle/issues"
+  },
+  "keywords": [
+    "crowacle",
+    "virtual-pet",
+    "coding-companion",
+    "vscode-extension"
+  ],
   "engines": {
     "vscode": "^1.136.0"
   },
@@ -11,32 +30,26 @@
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
-"contributes": {
-  "commands": [
-    {
-      "command": "vscode-crowacle.helloWorld",
-      "title": "Hello World"
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "crowacle",
+          "title": "Crowacle",
+          "icon": "media/crowacle-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "crowacle": [
+        {
+          "id": "crowacle.companion",
+          "name": "Crow Zero",
+          "type": "webview"
+        }
+      ]
     }
-  ],
-  "viewsContainers": {
-    "activitybar": [
-      {
-        "id": "crowacle",
-        "title": "Crowacle",
-        "icon": "media/crowacle-icon.svg"
-      }
-    ]
   },
-  "views": {
-    "crowacle": [
-      {
-        "id": "crowacle.companion",
-        "name": "Crow Zero",
-        "type": "webview"
-      }
-    ]
-  }
-},
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
