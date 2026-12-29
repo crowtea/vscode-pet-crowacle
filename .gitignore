@@ -1,5 +1,20 @@
-out
-dist
-node_modules
+# Build output
+out/
+dist/
+
+# Dependencies
+node_modules/
+
+# VS Code testing and packaging
 .vscode-test/
 *.vsix
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
